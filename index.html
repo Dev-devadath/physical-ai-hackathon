@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical AI Hackathon · Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1f5c2b;
+    --brown:#4d3216;
+    --gold:#c9a24b;
+    --accent:#d98a2b;
+    --cream:#fbf3df;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:'Cormorant Garamond',serif;color:var(--brown);
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:flex-start;
+    padding-top:clamp(60px,11vh,150px);
+    overflow:hidden;position:relative;
+    background:var(--cream) url('assets/bg-festive.jpg') center top/cover no-repeat fixed;
+  }
+  /* soft parchment scrim so the text stays crisp over the scene */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 46% at 50% 42%,
+      rgba(251,243,223,.55), rgba(251,243,223,0) 72%);
+  }
+
+  .stage{position:relative;z-index:2;text-align:center;padding:0 24px}
+
+  /* Google for Developers × TinkerSpace lockup */
+  .brand{display:flex;align-items:center;justify-content:center;
+    gap:clamp(12px,2vw,24px);margin-bottom:18px}
+  .brand img{width:auto;display:block}
+  .brand .logo-gdg{height:clamp(11px,1.4vw,18px)}
+  .brand .logo-tinker{height:clamp(15px,2vw,26px)}
+  .brand .x{font-family:Arial,Helvetica,sans-serif;color:#8a7f66;font-weight:400;
+    font-size:clamp(11px,1.4vw,19px);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+  .title{line-height:1}
+  .title .l1{
+    display:block;font-family:'Playfair Display',serif;font-weight:800;
+    font-size:clamp(44px,8.4vw,104px);color:var(--green);letter-spacing:.005em;
+    text-shadow:0 1px 0 rgba(255,255,255,.6);
+  }
+  .title .l2{
+    display:block;font-family:'Playfair Display',serif;font-weight:700;
+    font-size:clamp(30px,5.6vw,70px);color:var(--brown);margin-top:2px;
+    text-shadow:0 1px 0 rgba(255,255,255,.55);
+  }
+
+  /* tagline with gold rules + floral ornaments */
+  .tag{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:18px auto 0;color:var(--green);
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(15px,2.1vw,24px);letter-spacing:.14em;
+  }
+  .tag .rule{width:clamp(28px,6vw,90px);height:1px;background:
+    linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .tag .orn{color:var(--accent);font-size:.85em}
+
+  .timer{display:flex;gap:clamp(10px,2.4vw,26px);justify-content:center;
+    margin:38px auto 0;flex-wrap:wrap}
+  .unit{
+    min-width:clamp(78px,15vw,132px);padding:16px 12px 12px;
+    background:rgba(255,252,244,.62);border:1.5px solid var(--gold);
+    border-radius:14px;backdrop-filter:blur(3px);
+    box-shadow:0 10px 26px rgba(77,50,22,.18), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .num{font-family:'Playfair Display',serif;font-weight:800;
+    font-size:clamp(34px,7vw,64px);line-height:1;color:var(--green);
+    font-variant-numeric:tabular-nums}
+  .lbl{margin-top:6px;font-family:'Cormorant Garamond',serif;font-weight:600;
+    letter-spacing:.22em;text-transform:uppercase;
+    font-size:clamp(10px,1.5vw,14px);color:var(--brown)}
+
+  .footer{margin-top:26px;font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(15px,2.1vw,22px);color:var(--brown);letter-spacing:.04em}
+  .over{font-family:'Playfair Display',serif;font-weight:700;
+    font-size:clamp(28px,5vw,56px);color:var(--green)}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand">
+      <img class="logo-gdg" src="assets/gdg.png" alt="Google for Developers">
+      <span class="x">&times;</span>
+      <img class="logo-tinker" src="assets/tinkerspace.png" alt="TinkerSpace">
+    </div>
+    <h1 class="title">
+      <span class="l1">Physical AI</span>
+      <span class="l2">Hackathon</span>
+    </h1>
+
+    <div class="tag">
+      <span class="orn">&#10058;</span><span class="rule"></span>
+      Build. Innovate. Celebrate.
+      <span class="rule"></span><span class="orn">&#10058;</span>
+    </div>
+
+    <div class="timer" id="timer">
+      <div class="unit"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+      <div class="unit"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+      <div class="unit"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+      <div class="unit"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+    </div>
+
+    <div class="footer">Time remaining until the Hackathon ends</div>
+  </div>
+
+<script>
+  // Target: tomorrow 4:00 PM IST (India Standard Time, UTC+5:30).
+  const EVENT = new Date('2026-08-30T16:00:00+05:30');
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  function tick(){
+    const diff = EVENT - new Date();
+    if(diff <= 0){
+      $('timer').innerHTML = '<div class="over">Time\'s up &mdash; the Hackathon has ended!</div>';
+      clearInterval(t); return;
+    }
+    $('d').textContent = pad(Math.floor(diff/86400000));
+    $('h').textContent = pad(Math.floor(diff%86400000/3600000));
+    $('m').textContent = pad(Math.floor(diff%3600000/60000));
+    $('s').textContent = pad(Math.floor(diff%60000/1000));
+  }
+  const t = setInterval(tick,1000);
+  tick();
+</script>
+</body>
+</html>
